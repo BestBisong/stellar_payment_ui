@@ -1,0 +1,54 @@
+name: Feature request
+description: Suggest an improvement or new capability
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Check [ISSUES.md](https://github.com/Mike008-Div/stellar_payment_ui/blob/main/ISSUES.md)
+        and existing issues first. The module you pick below applies a `module:*` label automatically.
+  - type: dropdown
+    id: module
+    attributes:
+      label: Module
+      description: Which module of Stellar Payment UI would this change? See CONTRIBUTING.md.
+      options:
+        - "module:components — Balance, ReceiveQR, SendPayment, TransactionHistory, ErrorBoundary"
+        - "module:wallets — useWallet, useFreighter, useAlbedo, useXBull"
+        - "module:network-rpc — horizon.js, soroban.js, useStellarAccount, index.d.ts"
+        - "module:escrow — contracts/escrow, useEscrowContract"
+        - "module:theming-dx — ThemeProvider, styles.css, demo/, docs/, CI"
+        - "Not sure"
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What is missing or broken today? Reference real files/symbols where relevant.
+    validations:
+      required: true
+  - type: textarea
+    id: what-to-do
+    attributes:
+      label: What to do
+      description: Concrete component, hook, or contract change proposed.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: Checklist a reviewer can verify, including unit/contract tests.
+      placeholder: |
+        - [ ] ...
+        - [ ] Unit tests cover the new behavior
+    validations:
+      required: true
+  - type: checkboxes
+    id: conduct
+    attributes:
+      label: Code of Conduct
+      options:
+        - label: I agree to follow this project's [Code of Conduct](https://github.com/Mike008-Div/stellar_payment_ui/blob/main/CODE_OF_CONDUCT.md).
+          required: true

@@ -1,0 +1,59 @@
+name: Bug report
+description: Something in Stellar Payment UI behaves wrongly or crashes
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug. Please search existing issues and
+        [ISSUES.md](https://github.com/Mike008-Div/stellar_payment_ui/blob/main/ISSUES.md)
+        first. The module you pick below applies a `module:*` label automatically.
+  - type: dropdown
+    id: module
+    attributes:
+      label: Module
+      description: Which module of Stellar Payment UI is affected? See CONTRIBUTING.md.
+      options:
+        - "module:components — Balance, ReceiveQR, SendPayment, TransactionHistory, ErrorBoundary"
+        - "module:wallets — useWallet, useFreighter, useAlbedo, useXBull"
+        - "module:network-rpc — horizon.js, soroban.js, useStellarAccount, index.d.ts"
+        - "module:escrow — contracts/escrow, useEscrowContract"
+        - "module:theming-dx — ThemeProvider, styles.css, demo/, docs/, CI"
+        - "Not sure"
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: Clear description of what went wrong, naming real components/hooks/files.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Minimal reproduction steps or failing test snippet.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Browser, Node version, React version, and wallet extension (Freighter/Albedo/xBull) if relevant.
+      placeholder: Chrome 130, Node 20.x, React 18.3, Freighter 5.x (Testnet)
+    validations:
+      required: true
+  - type: checkboxes
+    id: conduct
+    attributes:
+      label: Code of Conduct
+      options:
+        - label: I agree to follow this project's [Code of Conduct](https://github.com/Mike008-Div/stellar_payment_ui/blob/main/CODE_OF_CONDUCT.md).
+          required: true

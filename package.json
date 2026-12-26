@@ -24,8 +24,13 @@
     "node": ">=18"
   },
   "scripts": {
+    "setup": "node scripts/setup.mjs",
+    "lint": "node scripts/lint.mjs",
+    "docs:check": "node scripts/check-doc-links.mjs",
     "dev": "vite",
     "build": "vite build",
+    "demo:dev": "npm --prefix demo run dev",
+    "demo:build": "npm --prefix demo run build",
     "test": "vitest run",
     "test:watch": "vitest",
     "contract:test": "cargo test -p stellar-payment-escrow",
@@ -42,6 +47,7 @@
     "qrcode.react": "^3.1.0"
   },
   "devDependencies": {
+    "@testing-library/react": "^16.0.1",
     "@vitejs/plugin-react": "^4.3.1",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",

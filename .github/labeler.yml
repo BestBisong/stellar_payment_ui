@@ -1,0 +1,44 @@
+"module:components":
+  - changed-files:
+      - any-glob-to-any-file:
+          - "src/components/Balance.jsx"
+          - "src/components/ReceiveQR.jsx"
+          - "src/components/SendPayment.jsx"
+          - "src/components/TransactionHistory.jsx"
+          - "src/components/ErrorBoundary.jsx"
+          - "src/components/__tests__/**"
+
+"module:wallets":
+  - changed-files:
+      - any-glob-to-any-file:
+          - "src/hooks/useFreighter.js"
+          - "src/hooks/useAlbedo.js"
+          - "src/hooks/useXBull.js"
+          - "src/hooks/useWallet.js"
+
+"module:network-rpc":
+  - changed-files:
+      - any-glob-to-any-file:
+          - "src/lib/**"
+          - "src/hooks/useStellarAccount.js"
+          - "src/index.js"
+          - "src/index.d.ts"
+
+"module:escrow":
+  - changed-files:
+      - any-glob-to-any-file:
+          - "contracts/escrow/**"
+          - "src/hooks/useEscrowContract.js"
+          - "Cargo.toml"
+          - "Cargo.lock"
+
+"module:theming-dx":
+  - changed-files:
+      - any-glob-to-any-file:
+          - "src/components/ThemeProvider.jsx"
+          - "src/styles.css"
+          - "demo/**"
+          - "docs/**"
+          - "scripts/**"
+          - ".github/**"
+          - ".devcontainer/**"

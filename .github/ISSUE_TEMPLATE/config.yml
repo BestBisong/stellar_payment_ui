@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Contribution Guidelines
+    url: https://github.com/Mike008-Div/stellar_payment_ui/blob/main/CONTRIBUTING.md
+    about: Read how to claim issues and submit PRs
+  - name: Security Vulnerability Reporting
+    url: https://github.com/Mike008-Div/stellar_payment_ui/security/advisories/new
+    about: Report security issues privately instead of opening a public issue

@@ -5,21 +5,12 @@ on:
     branches: [main]
   pull_request:
 
-jobs:
-  contracts:
-    name: Contracts (Escrow Tests)
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: dtolnay/rust-toolchain@stable
-        with:
-          targets: wasm32-unknown-unknown
-      - uses: Swatinem/rust-cache@v2
-      - run: cargo fmt --all -- --check
-      - run: cargo test -p stellar-payment-escrow
+permissions:
+  contents: read
 
-  frontend:
-    name: Frontend (Build & Test)
+jobs:
+  lint:
+    name: Lint & syntax check
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -28,4 +19,48 @@ jobs:
           node-version: 20
           cache: npm
       - run: npm ci
+      - run: npm run lint
+
+  frontend:
+    name: Frontend (Test & Build, Node ${{ matrix.node }})
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: [20, 22]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+      - run: npm ci
+      - run: npm test
       - run: npm run build
+
+  demo:
+    name: Demo app build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: demo/package-lock.json
+      - run: npm --prefix demo ci
+      - run: npm run demo:build
+
+  contracts:
+    name: Contracts (Escrow Tests & Build)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+          components: rustfmt, clippy
+      - uses: Swatinem/rust-cache@v2
+      - run: npm run contract:format
+      - run: cargo clippy -p stellar-payment-escrow --all-targets
+      - run: npm run contract:test
+      - run: npm run contract:build

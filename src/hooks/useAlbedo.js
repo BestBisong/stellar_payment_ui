@@ -1,5 +1,10 @@
 import { useState, useCallback, useEffect } from "react";
 
+async function loadOptionalAlbedoIntent() {
+  const moduleName = "@albedo-link/intent";
+  return import(/* @vite-ignore */ moduleName).catch(() => null);
+}
+
 /**
  * This is a hook for Albedo wallet integration.
  * Connects via window.albedo or web intents with zero external runtime bundle bloat.
@@ -27,7 +32,7 @@ export function useAlbedo() {
       }
 
       // Dynamic import / global fallback
-      const albedoModule = await import("@albedo-link/intent").catch(() => null);
+      const albedoModule = await loadOptionalAlbedoIntent();
       if (albedoModule?.default) {
         const res = await albedoModule.default.publicKey(opts);
         setPublicKey(res.pubkey);
@@ -56,7 +61,7 @@ export function useAlbedo() {
           return res.signed_envelope_xdr || res.xdr;
         }
 
-        const albedoModule = await import("@albedo-link/intent").catch(() => null);
+        const albedoModule = await loadOptionalAlbedoIntent();
         if (albedoModule?.default) {
           const res = await albedoModule.default.tx({ xdr, ...opts });
           return res.signed_envelope_xdr || res.xdr;
