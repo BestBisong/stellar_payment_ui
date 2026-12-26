@@ -1,6 +1,6 @@
 # Issues Backlog
 
-This file mirrors all **75 open scoped issues** filed on [GitHub Issues](https://github.com/Mike008-Div/stellar_payment_ui/issues) with identical issue numbers, titles, and labels.
+This file mirrors all **75 scoped issues** (**70 open**, **5 closed**) filed on [GitHub Issues](https://github.com/Mike008-Div/stellar_payment_ui/issues) with identical issue numbers, titles, and labels.
 
 ## Summary
 
@@ -24,7 +24,7 @@ This file mirrors all **75 open scoped issues** filed on [GitHub Issues](https:/
 
 ### Effort: `trivial` (9)
 
-#### [#41 — Replace hardcoded 'Confirming with Freighter...' text in SendPayment](https://github.com/Mike008-Div/stellar_payment_ui/issues/41)
+#### [#41 — Replace hardcoded 'Confirming with Freighter...' text in SendPayment](https://github.com/Mike008-Div/stellar_payment_ui/issues/41) (Closed by PR #128)
 
 **Labels:** `bug`, `module:components`, `trivial`, `Stellar Wave`, `good first issue`
 
@@ -214,7 +214,7 @@ This file mirrors all **75 open scoped issues** filed on [GitHub Issues](https:/
 
 ### Effort: `trivial` (9)
 
-#### [#56 — Return walletType: 'freighter' from useFreighter hook](https://github.com/Mike008-Div/stellar_payment_ui/issues/56)
+#### [#56 — Return walletType: 'freighter' from useFreighter hook](https://github.com/Mike008-Div/stellar_payment_ui/issues/56) (Closed by PR #129)
 
 **Labels:** `bug`, `module:wallets`, `trivial`, `Stellar Wave`, `good first issue`
 
@@ -404,7 +404,7 @@ This file mirrors all **75 open scoped issues** filed on [GitHub Issues](https:/
 
 ### Effort: `trivial` (9)
 
-#### [#71 — Reconcile NetworkConfig and UseStellarAccountResult in src/index.d.ts](https://github.com/Mike008-Div/stellar_payment_ui/issues/71)
+#### [#71 — Reconcile NetworkConfig and UseStellarAccountResult in src/index.d.ts](https://github.com/Mike008-Div/stellar_payment_ui/issues/71) (Closed by PR #130)
 
 **Labels:** `bug`, `module:network-rpc`, `trivial`, `Stellar Wave`, `good first issue`
 
@@ -593,7 +593,7 @@ This file mirrors all **75 open scoped issues** filed on [GitHub Issues](https:/
 
 ### Effort: `trivial` (9)
 
-#### [#86 — Remove unused nativeToScVal import in useEscrowContract.js](https://github.com/Mike008-Div/stellar_payment_ui/issues/86)
+#### [#86 — Remove unused nativeToScVal import in useEscrowContract.js](https://github.com/Mike008-Div/stellar_payment_ui/issues/86) (Closed by PR #131)
 
 **Labels:** `bug`, `module:escrow`, `trivial`, `Stellar Wave`, `good first issue`
 
@@ -784,7 +784,7 @@ This file mirrors all **75 open scoped issues** filed on [GitHub Issues](https:/
 
 ### Effort: `trivial` (9)
 
-#### [#101 — Expose setTheme in ThemeProvider context value](https://github.com/Mike008-Div/stellar_payment_ui/issues/101)
+#### [#101 — Expose setTheme in ThemeProvider context value](https://github.com/Mike008-Div/stellar_payment_ui/issues/101) (Closed by PR #132)
 
 **Labels:** `bug`, `module:theming-dx`, `trivial`, `Stellar Wave`, `good first issue`
 
