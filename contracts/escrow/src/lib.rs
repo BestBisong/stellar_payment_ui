@@ -195,7 +195,7 @@ mod test {
             Err(Ok(Error::InvalidDeadline))
         );
         assert_eq!(
-            client.try_create(&payer, &payee, &asset, &1, &MAX_ESCROW_DURATION_SECONDS + 1),
+            client.try_create(&payer, &payee, &asset, &1, &(MAX_ESCROW_DURATION_SECONDS + 1)),
             Err(Ok(Error::InvalidDeadline))
         );
     }
