@@ -4,7 +4,7 @@
 
 - `src/lib/horizon.js` — `configureNetwork({ horizonUrl, passphrase })`, `getServer()`, `getNetworkPassphrase()` (defaults to Testnet Horizon and `Networks.TESTNET`).
 - `src/lib/soroban.js` — `configureSorobanRpc(url)`, `getSorobanServer()`, `buildContractCall({ contractId, method, args, sourcePublicKey })`, `submitSorobanTransaction(signedXdr)`.
-- `src/hooks/useStellarAccount.js` — `useStellarAccount(publicKey, { pollMs = 0 })` returning `{ account, balances, nativeBalance, loading, error, refresh }`.
+- `src/hooks/useStellarAccount.js` — `useStellarAccount(publicKey, { pollMs = 0 })` returning `{ account, balances, nativeBalance, loading, error, refresh }`. A Horizon 404 sets `error` to `"Account not found on this network (may need funding)"`; other failures keep their own message.
 - `src/index.js` — Public package entry point.
 - `src/index.d.ts` — TypeScript declaration surface shipped in `package.json` (`"types": "./src/index.d.ts"`).
 

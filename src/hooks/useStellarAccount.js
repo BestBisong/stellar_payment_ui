@@ -1,6 +1,14 @@
 import { useEffect, useState, useCallback } from "react";
 import { getServer } from "../lib/horizon.js";
 
+const ACCOUNT_NOT_FOUND = "Account not found on this network (may need funding)";
+
+/** Turns a loadAccount failure into the message shown to users. */
+function describeAccountError(err) {
+  if (err?.response?.status === 404) return ACCOUNT_NOT_FOUND;
+  return err?.message || "Failed to load account";
+}
+
 /**
  * This loads (and optionally polls) an account's balances from Horizon.
  *
@@ -23,7 +31,7 @@ export function useStellarAccount(publicKey, { pollMs = 0 } = {}) {
       const acc = await getServer().loadAccount(publicKey);
       setAccount(acc);
     } catch (err) {
-      setError(err.message);
+      setError(describeAccountError(err));
     } finally {
       setLoading(false);
     }

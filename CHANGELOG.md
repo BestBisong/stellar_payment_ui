@@ -11,9 +11,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Contributor tooling: `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `SECURITY.md`, `.github/ISSUE_TEMPLATE/`, `.github/PULL_REQUEST_TEMPLATE.md`, `.devcontainer/devcontainer.json`, and `.env.example`.
 - Documentation suite under `docs/` (install, configuration, architecture, troubleshooting, and per-module guides) validated by `scripts/check-doc-links.mjs`.
 - CI enhancements: `npm test` (Vitest + `@testing-library/react`), `demo/` build, `lint`, `docs.yml`, `security.yml` (CodeQL, `npm audit`, `cargo-audit`), `dependabot.yml`, and `malware-guard.yml`.
+- Table of every `--stellar-*` token in `docs/modules/theming-dx.md`. ([#105](https://github.com/Mike008-Div/stellar_payment_ui/issues/105))
 - Scoped Stellar Wave issue catalog in `ISSUES.md` synced with GitHub issues.
 
+### Changed
+- `selectWallet` from `useWallet` throws an error listing `supportedWallets` for an unknown wallet type instead of ignoring it. ([#61](https://github.com/Mike008-Div/stellar_payment_ui/issues/61))
+
 ### Fixed
+- `useStellarAccount` explains a Horizon 404 as an account that may need funding. ([#75](https://github.com/Mike008-Div/stellar_payment_ui/issues/75))
 - Added missing `@testing-library/react` devDependency and synced `package-lock.json` so `npm ci` and `npm test` pass cleanly.
 - Formatted `contracts/escrow/src/lib.rs` to pass `cargo fmt --all -- --check`.
 

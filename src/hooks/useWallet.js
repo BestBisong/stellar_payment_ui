@@ -3,6 +3,8 @@ import { useFreighter } from "./useFreighter.js";
 import { useAlbedo } from "./useAlbedo.js";
 import { useXBull } from "./useXBull.js";
 
+const supportedWallets = ["freighter", "albedo", "xbull"];
+
 /**
  * This is a unified multi-wallet selector hook for Stellar Payment UI.
  * Allows switching between Freighter, Albedo, and xBull wallets seamlessly.
@@ -28,15 +30,16 @@ export function useWallet(initialWallet = "freighter") {
   const activeWallet = wallets[activeWalletType] || freighter;
 
   const selectWallet = useCallback((type) => {
-    if (wallets[type]) {
-      setActiveWalletType(type);
+    if (!supportedWallets.includes(type)) {
+      throw new Error(`Unsupported wallet type "${type}". Supported wallets: ${supportedWallets.join(", ")}.`);
     }
-  }, [wallets]);
+    setActiveWalletType(type);
+  }, []);
 
   return {
     activeWalletType,
     selectWallet,
-    supportedWallets: ["freighter", "albedo", "xbull"],
+    supportedWallets: [...supportedWallets],
     publicKey: activeWallet.publicKey,
     available: activeWallet.available,
     connecting: activeWallet.connecting,
